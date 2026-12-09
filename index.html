@@ -696,6 +696,13 @@ html body .sup-sm{margin-top:18px}
 html body .sup-sm .qr{width:96px;height:96px}
 @media (max-width:1023px){html body .sup-sm .qr{display:none}}
 @media (max-width:420px){html body .sup-big{flex-direction:column;text-align:center}html body .sup-big>div{align-items:center;text-align:center}html body .sup-big a.btn{align-self:center}html body .sup-big .qr{width:170px;height:170px}}
+
+/* bilah bawah selalu di posisi tetap + tanpa zoom ketuk ganda */
+html,body{touch-action:manipulation}
+button,a,label,input,.opt,.btn{touch-action:manipulation}
+html body .bar-bot{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0}
+html body #vExam{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+html body .bar-bot .btn{min-height:50px;height:50px}
 </style>
 <script>
 /* Tambahan soal TWK: 24 per level. Format: [soal, "opsi A|B|C|D|E", indeks jawaban, pembahasan] */
