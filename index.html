@@ -28,6 +28,19 @@ button:focus-visible,.opt:focus-visible{outline:3px solid var(--blu);outline-off
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>
+/* Penampil error: bila ada error JavaScript, tampilkan di layar agar mudah dilaporkan */
+(function(){var shown=0;function show(t){try{if(shown>2)return;shown++;var d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.setAttribute('style','position:fixed;left:8px;right:8px;top:8px;z-index:99999;padding:10px 12px;border-radius:12px;background:#fff3f6;color:#8a1538;font:12px/1.45 -apple-system,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:pre-wrap;word-break:break-word');(document.body||document.documentElement).appendChild(d)}
+ d.textContent=(d.textContent?d.textContent+'\n':'Maaf, aplikasi mengalami error di perangkat ini. Mohon screenshot pesan ini:\n')+t+'\n['+navigator.userAgent+']'}catch(e){}}
+window.addEventListener('error',function(e){show((e.message||'error')+' @'+(e.lineno||'?')+':'+(e.colno||'?'))});
+window.addEventListener('unhandledrejection',function(e){show('promise: '+(e.reason&&e.reason.message||e.reason))});
+function def(o,k,f){if(!o[k])try{Object.defineProperty(o,k,{value:f,writable:true,configurable:true,enumerable:false})}catch(e){}}
+def(Array.prototype,'flat',function(d){d=d===undefined?1:d;var r=[];(function f(arr,dd){for(var i=0;i<arr.length;i++){var x=arr[i];if(Array.isArray(x)&&dd>0)f(x,dd-1);else r.push(x)}})(this,d);return r});
+def(Array.prototype,'flatMap',function(f,t){return this.map(f,t).flat(1)});
+def(Object,'entries',function(o){return Object.keys(o).map(function(k){return[k,o[k]]})});
+def(Object,'values',function(o){return Object.keys(o).map(function(k){return o[k]})});
+})();
+</script>
+<script>
 /* Cadangan untuk Safari/Chrome lama yang belum mendukung light-dark() */
 (function(){try{if(window.CSS&&CSS.supports&&CSS.supports('color','light-dark(#000,#fff)'))return}catch(e){}
 var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null,root=document.documentElement;
@@ -225,7 +238,7 @@ try{new MutationObserver(apply).observe(root,{attributes:true,attributeFilter:['
 </main>
 
 <style>
-.drawer{position:fixed;inset:0;z-index:20;background:#0008;display:flex;justify-content:flex-end}
+.drawer{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;background:#0008;display:flex;justify-content:flex-end}
 .drawer .pn{width:min(420px,100%);height:100%;overflow:auto;background:var(--bg);padding:18px}
 .pn h3{font-size:18px;display:flex;justify-content:space-between;align-items:center}
 .gl{font-size:13px;font-weight:700;color:var(--mut);margin:16px 0 8px}
@@ -236,7 +249,7 @@ try{new MutationObserver(apply).observe(root,{attributes:true,attributeFilter:['
 .gr .c{outline:3px solid var(--red);outline-offset:1px}
 .leg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mut);margin-top:10px}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px;border:1.5px solid var(--line)}
-.dlg{position:fixed;inset:0;z-index:30;background:#0009;display:grid;place-items:center;padding:16px}
+.dlg{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;background:#0009;display:grid;place-items:center;padding:16px}
 .dlg .bx{background:var(--bg);border-radius:18px;padding:22px;width:min(420px,100%)}
 .dlg h3{font-size:20px;margin-bottom:8px}.dlg p{margin:0 0 18px;color:var(--mut)}
 .dlg .row{display:flex;gap:8px}.dlg .row .btn{flex:1}
@@ -451,10 +464,10 @@ button:focus-visible,.opt:focus-visible{outline:3px solid var(--acc);outline-off
 .brf .warn{background:var(--ambbg);border-left-color:var(--acc)}
 /* result */
 .res-top .knob{position:relative;width:min(220px,58vw);aspect-ratio:1;margin:18px auto 10px;border-radius:50%;background:linear-gradient(var(--surf),var(--surf2));box-shadow:var(--raise)}
-.knob svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.knob svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;transform:rotate(-90deg)}
 .knob .kt{fill:none;stroke:light-dark(#dcdcdc,#3a3a3e);stroke-width:14}
 .knob .ka{fill:none;stroke:var(--acc);stroke-width:14;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(246,164,0,.5))}
-.knob .kd{position:absolute;inset:22%;border-radius:50%;background:linear-gradient(#ffffff,#e2e2e2);box-shadow:0 6px 14px rgba(0,0,0,.3),0 1px 0 #fff inset;display:grid;place-content:center;text-align:center;color:#2a2a2a}
+.knob .kd{position:absolute;top:22%;right:22%;bottom:22%;left:22%;border-radius:50%;background:linear-gradient(#ffffff,#e2e2e2);box-shadow:0 6px 14px rgba(0,0,0,.3),0 1px 0 #fff inset;display:grid;place-content:center;text-align:center;color:#2a2a2a}
 .knob .kd b{font-size:clamp(34px,10vw,48px);font-weight:800;line-height:1}
 .knob .kd span{font-size:12px;color:#777;font-weight:700}
 .res-top h1,.res-top .cap{text-align:center}
@@ -1210,7 +1223,7 @@ BK.tkp=[
 
 </script>
 <script>
-{
+
 const LV=[
 {n:"Dasar",d:"Pengenalan materi pokok, soal langsung dan hafalan",q:[
 ["twk","Pancasila disahkan sebagai dasar negara dalam sidang PPKI pada tanggal ...",["1 Juni 1945","22 Juni 1945","17 Agustus 1945","18 Agustus 1945","29 Mei 1945"],3,"PPKI mengesahkan UUD 1945 yang Pembukaannya memuat rumusan Pancasila pada 18 Agustus 1945. 1 Juni 1945 adalah Hari Lahir Pancasila (pidato Soekarno di BPUPKI), 22 Juni 1945 lahirnya Piagam Jakarta, dan 29 Mei 1945 awal sidang pertama BPUPKI."],
@@ -1591,9 +1604,7 @@ document.addEventListener("keydown",e=>{
   if(i>=0||d>=0)choose(i>=0?i:d);else if(e.key==="ArrowRight")S.cur<S.items.length-1&&go(S.cur+1);else if(e.key==="ArrowLeft")go(S.cur-1);
 });
 renderHome();setTab(location.hash.slice(1),true);
-}
+
 </script>
-   <script data-goatcounter="https://ekadims.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
-
