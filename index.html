@@ -149,6 +149,27 @@ try{new MutationObserver(apply).observe(root,{attributes:true,attributeFilter:['
   <h2 class="sec-t" style="margin-top:26px">Riwayat capaian</h2>
   <div id="hist"></div>
  </section>
+<section class="tab" id="tab-formasi" hidden>
+  <div class="fm-hero">
+   <div class="fm-tag">Info CPNS 2026 · terpisah dari latihan</div>
+   <h1>Formasi CPNS 2026</h1>
+   <p>Rangkuman kebutuhan, persyaratan, dan penempatan dari sumber resmi pemerintah.</p>
+   <div class="fm-kpi">
+    <div><b>154.052</b><span>formasi CPNS</span></div>
+    <div><b>24</b><span>instansi pusat</span></div>
+    <div id="fmDays"><b>–</b><span>hari pendaftaran</span></div>
+   </div>
+   <div class="fm-note" id="fmStatus"></div>
+  </div>
+  <div class="fm-seg" role="tablist" aria-label="Bagian info formasi">
+   <button data-fs="ringkas" aria-selected="true">Ringkasan</button><button data-fs="instansi">Instansi</button><button data-fs="syarat">Syarat</button><button data-fs="jadwal">Jadwal</button>
+  </div>
+  <div class="fm-pane" id="fs-ringkas"></div>
+  <div class="fm-pane" id="fs-instansi" hidden></div>
+  <div class="fm-pane" id="fs-syarat" hidden></div>
+  <div class="fm-pane" id="fs-jadwal" hidden></div>
+  <div class="fm-src" id="fmSrc"></div>
+ </section>
  <section class="tab" id="tab-info" hidden>
   <h2 class="sec-t" style="margin-top:26px">Ketentuan penilaian</h2>
   <div class="infobox">
@@ -184,6 +205,7 @@ try{new MutationObserver(apply).observe(root,{attributes:true,attributeFilter:['
   <button data-tab="beranda" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.2v-5.6H9.2V21H4a1 1 0 0 1-1-1z"/></svg><span>Beranda</span></button>
   <button data-tab="latihan"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2 7h8M8 14h8M8 18h5"/></svg><span>Latihan</span></button>
   <button data-tab="riwayat"><svg viewBox="0 0 24 24"><path d="M4 20V10m5.3 10V5m5.4 15v-7m5.3 7V8"/></svg><span>Riwayat</span></button>
+  <button data-tab="formasi"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18"/></svg><span>Formasi</span></button>
   <button data-tab="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-9.5v.5"/></svg><span>Info</span></button>
 </nav>
 
@@ -717,6 +739,80 @@ html body .bar-bot{position:fixed;left:0;right:0;bottom:0;z-index:10;margin:0}
 html{scroll-padding-bottom:110px}
 html body #vExam{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 html body .bar-bot .btn{min-height:50px;height:50px}
+
+/* ===== Info Formasi ===== */
+@media (max-width:1023px){html body .nav{grid-template-columns:repeat(5,minmax(0,1fr))}html body .nav button span{font-size:11.5px}}
+html body .fm-hero{margin:20px 0 14px;padding:22px 20px;border-radius:26px;color:#fff;background:linear-gradient(130deg,#5aa2ec,#8f7be8 55%,#e48bb7);box-shadow:0 22px 44px -22px rgba(110,80,200,.7)}
+html body .fm-tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.22)}
+html body .fm-hero h1{margin:10px 0 4px;font-size:30px;line-height:1.1;color:#fff}
+html body .fm-hero p{margin:0;opacity:.92;font-size:14.5px;line-height:1.45}
+html body .fm-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+html body .fm-kpi>div{padding:11px 8px;border-radius:16px;background:rgba(255,255,255,.2);text-align:center}
+html body .fm-kpi b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+html body .fm-kpi span{font-size:11.5px;opacity:.95}
+html body .fm-note{margin-top:12px;font-size:13px;line-height:1.4;display:flex;gap:8px;align-items:center}
+html body .fm-note .dot{flex:none;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.6)}
+html body .fm-note .dot.on{background:#7dffb0;box-shadow:0 0 0 4px rgba(125,255,176,.3)}
+html body .fm-seg{position:sticky;top:8px;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;margin:0 0 14px;border-radius:18px;background:light-dark(rgba(255,255,255,.72),rgba(40,38,60,.75));box-shadow:0 10px 24px -14px rgba(90,70,170,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+html body .fm-seg button{min-height:42px;padding:0 2px;border:0;border-radius:14px;background:none;color:var(--mut);font:700 12.5px/1 inherit;letter-spacing:-.1px;white-space:nowrap;cursor:pointer}
+html body .fm-seg button[aria-selected=true]{color:#fff;background:linear-gradient(120deg,#5aa2ec,#9a86ea 60%,#e48bb7)}
+html body .fm-card{padding:16px;margin-bottom:12px;border-radius:20px;background:linear-gradient(var(--surf),var(--surf2));box-shadow:var(--raise);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+html body .fm-gh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:10px}
+html body .fm-gh b{font-size:15px;line-height:1.3}
+html body .fm-gh span{flex:none;font-size:13px;font-weight:700;color:#7a62d9}
+html body .fm-bar{margin:9px 0}
+html body .fm-bl{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;margin-bottom:4px}
+html body .fm-bl b{font-variant-numeric:tabular-nums}
+html body .fm-bt{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+html body .fm-bt i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5aa2ec,#9a86ea 60%,#e48bb7)}
+html body .fm-pen p{margin:6px 0 12px;font-size:14px;line-height:1.5;color:var(--ink)}
+html body .fm-h{display:block;font-size:15.5px;margin-bottom:8px}
+html body .fm-search{display:flex;align-items:center;gap:8px;padding:0 14px;min-height:48px;border-radius:16px;background:linear-gradient(var(--surf),var(--surf2));box-shadow:var(--raise)}
+html body .fm-search svg{width:20px;height:20px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round}
+html body .fm-search input{flex:1;min-width:0;border:0;background:none;font:500 15px inherit;color:var(--ink);outline:none}
+html body .fm-cnt{margin:10px 2px;font-size:12.5px;color:var(--mut)}
+html body .fm-it{margin-bottom:8px;border-radius:18px;background:linear-gradient(var(--surf),var(--surf2));box-shadow:var(--raise);overflow:hidden}
+html body .fm-ih{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;border:0;background:none;text-align:left;color:var(--ink);cursor:pointer}
+html body .fm-ih:disabled{cursor:default;opacity:1}
+html body .fm-ih>div:first-child{flex:1;min-width:0}
+html body .fm-ih b{display:block;font-size:15px}
+html body .fm-ih span{display:block;font-size:12.5px;color:var(--mut);line-height:1.35}
+html body .fm-k{text-align:right;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;color:#7a62d9}
+html body .fm-k small{display:block;font-size:11px;font-weight:600;color:var(--mut)}
+html body .fm-ih svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:2.2;stroke-linecap:round;transition:transform .2s}
+html body .fm-it.open .fm-ih svg{transform:rotate(180deg)}
+html body .fm-id{padding:0 14px 14px;border-top:1.5px solid var(--line)}
+html body .fm-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0 0;font-size:13.5px}
+html body .fm-row span{color:var(--mut);font-weight:600}
+html body .fm-row.col{flex-direction:column;gap:2px}
+html body .fm-row p{margin:0;line-height:1.45;color:var(--ink)}
+html body .fm-jobs{margin-top:10px;border-radius:14px;background:var(--line);padding:2px 10px}
+html body .fm-jobs div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:13.5px;border-bottom:1px solid rgba(127,120,170,.18)}
+html body .fm-jobs div:last-child{border-bottom:0}
+html body .fm-jobs b{font-variant-numeric:tabular-nums;color:#7a62d9}
+html body .fm-n{margin:10px 0 0;font-size:13px;line-height:1.45;padding:8px 10px;border-radius:12px;background:rgba(238,143,181,.14)}
+html body .fm-ref{margin:10px 0 0;font-size:12px;color:var(--mut);line-height:1.4}
+html body .fm-ol,html body .fm-ul{margin:0;padding-left:20px;font-size:14px;line-height:1.5}
+html body .fm-ol li,html body .fm-ul li{margin:6px 0}
+html body .fm-tl{list-style:none;margin:0;padding:0 0 0 16px;border-left:2.5px solid rgba(154,134,234,.45)}
+html body .fm-tl li{position:relative;display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:13.5px}
+html body .fm-tl li::before{content:"";position:absolute;left:-22.5px;top:13px;width:10px;height:10px;border-radius:50%;background:#9a86ea;box-shadow:0 0 0 3px var(--surf)}
+html body .fm-tl span{flex:none;color:var(--mut);font-variant-numeric:tabular-nums;text-align:right}
+html body .fm-src{margin:6px 2px 24px;font-size:12.5px;color:var(--mut);line-height:1.5}
+html body .fm-src b{color:var(--ink)}
+html body .fm-src ul{margin:6px 0;padding-left:18px}
+html body .fm-src a{color:#7a62d9}
+@media (min-width:1024px){
+ html body #tab-formasi:not([hidden]){display:block;max-width:980px;margin-left:auto;margin-right:auto}
+ html body #tab-formasi .fm-seg{margin-left:auto;margin-right:auto}
+ html body .fm-hero{padding:30px 30px}
+ html body .fm-hero h1{font-size:40px}
+ html body #fs-ringkas:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+ html body #fs-ringkas .fm-pen{grid-column:1/-1}
+ html body #fs-syarat:not([hidden]){display:grid;grid-template-columns:1.2fr 1fr;gap:0 16px;align-items:start}
+ html body #fs-syarat .fm-card:first-child{grid-row:span 2}
+ html body .fm-seg{max-width:560px}
+}
 </style>
 <script>
 /* Tambahan soal TWK: 24 per level. Format: [soal, "opsi A|B|C|D|E", indeks jawaban, pembahasan] */
@@ -1223,6 +1319,109 @@ BK.tkp=[
 
 </script>
 <script>
+/* Info Formasi CPNS 2026 — data dirangkum dari sumber resmi pemerintah, per 8 Desember 2026 */
+var FM={
+ updated:"8 Desember 2026",
+ close:"2026-12-21T23:59:00+07:00",
+ open:"2026-11-27T00:00:00+07:00",
+ groups:[
+  {t:"Program Hasil Terbaik Cepat & prioritas Presiden",n:118208,items:[
+   ["Kehutanan",70000],["Dosen & tenaga kependidikan tinggi",26614],["Tenaga kesehatan",13362],["Guru & tenaga kependidikan",3621],
+   ["Audit internal pemerintah",2007],["Pelayanan pemenuhan gizi",1618],["Pengawasan koperasi",986]]},
+  {t:"Bidang prioritas nasional lainnya",n:35844,items:[
+   ["Hukum, HAM, peradilan & pemasyarakatan",19016],["Statistik & data pembangunan",7285],["Swasembada pangan & ekonomi biru",4496],
+   ["Penerimaan & pengawasan keuangan",2867],["Pembangunan generasi unggul",1395],["Keamanan, siber & diplomasi",785]]}
+ ],
+ inst:[
+  {n:"Kementerian Kehutanan",s:"Kemenhut",k:70000,edu:"SMA/SMK – S1",
+   job:[["Polisi Kehutanan",60000],["Manggala Agni (pengendali kebakaran hutan)",5465],["Penyuluh Kehutanan",1147],["Pengendali Ekosistem Hutan",1136],["Pelatih & Perawat Satwa Liar",1000]],
+   pen:"Unit kerja Kemenhut di berbagai daerah; lokasi dipilih saat mendaftar di SSCASN.",
+   note:"Formasi terbanyak. Sebagian formasi Polhut Pemula mengutamakan lulusan SMK Kehutanan.",ref:"Siaran Pers Kemenhut SP.763/HKLN/11/2026"},
+  {n:"Kementerian Kesehatan",s:"Kemenkes",k:12612,edu:"D3 – Spesialis",
+   job:[["Dokter Ahli Pertama",4325],["Dokter Gigi Ahli Pertama",4161],["Tenaga kesehatan lain (94 jabatan total)",4126]],
+   pen:"Unit kerja Kemenkes di pusat dan fasilitas pelayanan kesehatan di daerah, tetap berstatus PNS Kemenkes.",
+   ref:"Pengumuman Kemenkes No. KP.01.02/A/19423/2026"},
+  {n:"Kementerian Imigrasi dan Pemasyarakatan",s:"Kemenimipas",k:10629,edu:"SLTA – S1",
+   job:[["Tenaga teknis (64 jabatan)",9507],["Tenaga kesehatan",1122],["Termasuk Pengaman Pemasyarakatan Pemula (SLTA)",2680]],
+   pen:"Unit pusat, kantor wilayah, dan unit pelaksana teknis (lapas, rutan, kantor imigrasi) di seluruh Indonesia.",
+   note:"3.627 formasi untuk lulusan SLTA (sudah termasuk dalam total).",ref:"KepmenPANRB No. 648 Tahun 2026"},
+  {n:"Kementerian Pendidikan Tinggi, Sains, dan Teknologi",s:"Kemdiktisaintek",k:10456,edu:"D3 – S3",
+   job:[["Dosen (Asisten Ahli & Lektor)",8291],["Jabatan fungsional non-dosen",1618],["Guru SMA Unggul Garuda Baru",225],["Tendik, nakes & pelaksana SMA Unggul Garuda Baru",209],["Jabatan pelaksana",113]],
+   pen:"Perguruan tinggi negeri dan SMA Unggul Garuda Baru.",
+   note:"Formasi dosen untuk lulusan S2, S3, atau dokter spesialis; tidak ada formasi dosen S1/D-IV."},
+  {n:"Badan Pusat Statistik",s:"BPS",k:7285,edu:"D-IV / S1 (IPK ≥ 2,75)",
+   job:[["Statistisi Ahli Pertama",7002],["Pranata Komputer Ahli Pertama",283]],
+   pen:"BPS pusat (Jakarta), BPS provinsi, dan BPS kabupaten/kota di seluruh Indonesia.",
+   note:"Rincian: 6.610 umum, 148 disabilitas, 527 putra/putri Papua.",ref:"Pengumuman BPS No. B-2/02000/KP.100/2026"},
+  {n:"Kementerian Agama",s:"Kemenag",k:5840,edu:"S2 – S3",
+   job:[["Dosen Asisten Ahli (S2/dokter spesialis)",5132],["Dosen Lektor (S3/subspesialis)",708]],
+   pen:"76 Perguruan Tinggi Keagamaan Negeri (PTKN) di berbagai daerah.",
+   note:"Tahun ini khusus dosen; formasi guru, penghulu, dan penyuluh tidak dibuka."},
+  {n:"Mahkamah Agung",s:"MA",k:4430,edu:"SLTA – S1",
+   job:[["Calon Hakim Peradilan Umum",850],["Calon Hakim Peradilan Agama",600],["Calon Hakim PTUN",150],["CPNS teknis/administrasi (18 kelompok jabatan)",2830]],
+   pen:"Satuan kerja Mahkamah Agung dan badan peradilan di bawahnya.",ref:"Pengumuman Sekretaris MA No. 34/SEK/PENG.KP1.1.2/XI/2026"},
+  {n:"Kementerian Pendidikan Dasar dan Menengah",s:"Kemendikdasmen",k:3187,edu:"D3 – S2",
+   job:[["Guru Sekolah Nasional Terintegrasi (lulusan PPG Prajabatan)",1154],["Tenaga teknis Sekolah Nasional Terintegrasi",306],["Unit Utama Pusat & UPT",1727]],
+   pen:"Sekolah Nasional Terintegrasi, unit utama pusat, dan unit pelaksana teknis.",ref:"Pengumuman No. 26289/B/MDM.A/KP.01.01/2026"},
+  {n:"Kementerian Pertanian",s:"Kementan",k:2364},
+  {n:"Kementerian Kelautan dan Perikanan",s:"KKP",k:2132},
+  {n:"Badan Pengawasan Keuangan dan Pembangunan",s:"BPKP",k:2007,note:"Bidang audit internal pemerintah."},
+  {n:"Kementerian Keuangan",s:"Kemenkeu",k:1915},
+  {n:"Kejaksaan Agung",s:"Kejagung",k:1660},
+  {n:"Badan Gizi Nasional",s:"BGN",k:1618,note:"Bidang pelayanan pemenuhan gizi."},
+  {n:"Kementerian Hukum",s:"Kemenkum",k:1297,note:"15 jabatan."},
+  {n:"Kementerian Kependudukan dan Pembangunan Keluarga",s:"Kemendukbangga",k:1049},
+  {n:"Kementerian Hak Asasi Manusia",s:"Kemenham",k:1000},
+  {n:"Kementerian Koperasi",s:"Kemenkop",k:986,note:"Bidang pengawasan koperasi."},
+  {n:"Badan Pemeriksa Keuangan",s:"BPK",k:952},
+  {n:"Kepolisian Negara Republik Indonesia",s:"Polri",k:750},
+  {n:"Badan Intelijen Negara",s:"BIN",k:300},
+  {n:"Kementerian Luar Negeri",s:"Kemenlu",k:285},
+  {n:"Badan Siber dan Sandi Negara",s:"BSSN",k:200},
+  {n:"Kementerian Pemuda dan Olahraga",s:"Kemenpora",k:0,note:"Rincian belum tampil di SSCASN per 8 Desember 2026."}
+ ],
+ syarat:[
+  "Warga Negara Indonesia (WNI).",
+  "Usia 18–35 tahun saat melamar. Batas 40 tahun untuk dokter/dokter gigi spesialis dan dokter pendidik klinis, serta dosen, peneliti, dan perekayasa berkualifikasi doktor (S3).",
+  "Tidak pernah dipidana penjara 2 tahun atau lebih berdasarkan putusan pengadilan yang berkekuatan hukum tetap.",
+  "Tidak pernah diberhentikan dengan hormat tidak atas permintaan sendiri atau tidak dengan hormat sebagai PNS, PPPK, prajurit TNI, anggota Polri, atau pegawai swasta.",
+  "Tidak berkedudukan sebagai CPNS, PNS, prajurit TNI, atau anggota Polri.",
+  "Tidak menjadi anggota atau pengurus partai politik atau terlibat politik praktis.",
+  "Memiliki kualifikasi pendidikan sesuai persyaratan jabatan yang dilamar.",
+  "Sehat jasmani dan rohani sesuai persyaratan jabatan.",
+  "Bersedia ditempatkan di seluruh wilayah NKRI atau negara lain yang ditentukan instansi."
+ ],
+ dok:[
+  ["Surat lamaran & surat pernyataan","Kini digabung menjadi satu dokumen."],
+  ["Dokumen akademik","Cukup transkrip nilai."],
+  ["Pas foto","Tidak lagi wajib diunggah."],
+  ["Meterai & tanda tangan","Tetap berlaku (meterai tempel/elektronik; tanda tangan basah atau elektronik)."],
+  ["Syarat khusus instansi","IPK minimal, STR, sertifikat, tinggi badan, dll. — cek pengumuman instansi."]
+ ],
+ extra:[
+  "Pendaftaran hanya lewat sscasn.bkn.go.id dan tidak dipungut biaya. Waspadai calo atau janji kelulusan.",
+  "Nilai SKD CPNS 2024 dapat dipakai pada seleksi 2026 bila memenuhi ketentuan KepmenPANRB No. 674 Tahun 2026 (antara lain memenuhi ambang batas formasi yang dipilih dan lolos seleksi administrasi 2026).",
+  "Seluruh formasi 2026 untuk instansi pusat. Tidak ada formasi pemerintah daerah."
+ ],
+ jadwal:[
+  ["Pengumuman seleksi","25 Nov – 9 Des 2026"],["Pendaftaran","27 Nov – 21 Des 2026"],["Seleksi administrasi","27 Nov 2026 – 4 Jan 2027"],
+  ["Pengumuman hasil administrasi","5 – 8 Jan 2027"],["Masa sanggah","9 – 11 Jan 2027"],["Pengumuman pasca-sanggah","14 – 16 Jan 2027"],
+  ["Jadwal & lokasi SKD diumumkan","27 Jan – 1 Feb 2027"],["Pelaksanaan SKD (CAT)","2 – 21 Feb 2027"],["Pengumuman hasil SKD","1 – 7 Mar 2027"],
+  ["Pemilihan lokasi SKB","18 – 20 Mar 2027"],["SKB dengan CAT","30 Mar – 6 Apr 2027"],["SKB non-CAT","3 – 12 Apr 2027"],
+  ["Pengumuman akhir","15 – 20 Apr 2027"],["Sanggah hasil akhir","21 – 23 Apr 2027"],["Pengisian DRH NIP","3 – 17 Mei 2027"],["Usul penetapan NIP","8 – 22 Mei 2027"]
+ ],
+ src:[
+  ["KemenPANRB — Siaran pers 25 Nov 2026 (total & bidang formasi)","https://menpan.go.id/posts/seleksi-cpns-2026-segera-dibuka-total-kebutuhan-sebesar-154052"],
+  ["BKN — Pendaftaran CASN 2026 lebih sederhana (dokumen)","https://www.bkn.go.id/dimulai-27-november-bkn-siapkan-proses-pendaftaran-casn-2026-2027-yang-lebih-sederhana-mudah-dan-transparan/"],
+  ["SSCASN BKN — Daftar formasi per instansi","https://sscasn.bkn.go.id/daftar-formasi"],
+  ["Permen PANRB No. 6 Tahun 2024 (persyaratan pelamar)","https://peraturan.bpk.go.id/Details/294203/permen-panrb-no-6-tahun-2024"],
+  ["Mahkamah Agung — Pengadaan CPNS MA 2026","https://marinews.mahkamahagung.go.id/berita/pengadaan-cpns-ma-2026-resmi-dibuka-simak-informasinya-0b6B"],
+  ["Setkab — 154.052 formasi CPNS 2026","https://setkab.go.id/en/govt-opens-2026-civil-servant-selection-with-154052-positions-from-november-27/"]
+ ]
+};
+
+</script>
+<script>
 
 const LV=[
 {n:"Dasar",d:"Pengenalan materi pokok, soal langsung dan hafalan",q:[
@@ -1548,10 +1747,48 @@ function brief(li){
 }
 $("#brNo").onclick=()=>{$("#brief").hidden=true};
 $("#bRules").onclick=()=>{$("#brSub").textContent="SKD CPNS 2026";$("#brSkip").checked=false;$("#brief").hidden=false;$("#brOk").textContent="Tutup";$("#brOk").onclick=()=>{if($("#brSkip").checked){try{localStorage.setItem("skd26-brief","1")}catch(e){}}$("#brief").hidden=true;$("#brOk").textContent="Mulai mengerjakan"}};
-const TABS=["beranda","latihan","riwayat","info"];let tab="beranda";
+
+/* ---------- Info Formasi CPNS 2026 ---------- */
+let fmDone=false,fmQ="",fmOpen={};
+const nf=n=>n.toLocaleString("id-ID");
+function fmStatus(){const now=Date.now(),cl=new Date(FM.close).getTime(),op=new Date(FM.open).getTime();
+  const d=Math.ceil((cl-now)/864e5);
+  if(now<op){$("#fmDays").innerHTML='<b>Segera</b><span>pendaftaran dibuka 27 Nov</span>';$("#fmStatus").innerHTML='<i class="dot"></i><span>Pendaftaran dibuka 27 November 2026</span>'}
+  else if(now<=cl){$("#fmDays").innerHTML='<b>'+Math.max(d,0)+'</b><span>hari lagi ditutup</span>';$("#fmStatus").innerHTML='<i class="dot on"></i><span>Pendaftaran <b>sedang dibuka</b> · ditutup 21 Desember 2026 pukul 23.59 WIB</span>'}
+  else{$("#fmDays").innerHTML='<b>Tutup</b><span>pendaftaran berakhir</span>';$("#fmStatus").innerHTML='<i class="dot"></i><span>Pendaftaran sudah ditutup 21 Desember 2026. Lihat jadwal tahap berikutnya.</span>'}}
+function fmRingkas(){const mx=70000;
+  $("#fs-ringkas").innerHTML=FM.groups.map(g=>`<div class="fm-card"><div class="fm-gh"><b>${esc(g.t)}</b><span>${nf(g.n)} formasi</span></div>
+   ${g.items.map(([t,n])=>`<div class="fm-bar"><div class="fm-bl"><span>${esc(t)}</span><b>${nf(n)}</b></div><div class="fm-bt"><i style="width:${Math.max(1.5,n/mx*100)}%"></i></div></div>`).join("")}</div>`).join("")+
+   `<div class="fm-card fm-pen"><b>Penempatan</b><p>Seluruh 154.052 formasi CPNS 2026 untuk <b>instansi pusat</b> (24 kementerian/lembaga). Tidak ada formasi pemerintah daerah. Lokasi penempatan dipilih bersama jabatan saat mendaftar, dan tiap instansi menempatkan di unit pusat maupun kantor/UPT di daerah.</p><button class="btn" data-fs-go="instansi">Lihat penempatan per instansi</button></div>`}
+function fmInst(){const q=fmQ.trim().toLowerCase();
+  const list=FM.inst.filter(i=>!q||(i.n+" "+i.s+" "+(i.job||[]).map(j=>j[0]).join(" ")+" "+(i.pen||"")).toLowerCase().includes(q));
+  const tot=FM.inst.reduce((a,i)=>a+i.k,0);
+  $("#fmList").innerHTML=list.length?list.map(i=>{const id=i.s,open=!!fmOpen[id],det=i.job||i.pen||i.note;
+   return `<div class="fm-it${open?" open":""}"><button class="fm-ih" data-fm-t="${esc(id)}" aria-expanded="${open}" ${det?"":"disabled"}><div><b>${esc(i.s)}</b><span>${esc(i.n)}</span></div><div class="fm-k">${i.k?nf(i.k):"–"}<small>${i.k?"formasi":"belum rilis"}</small></div>${det?'<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>':""}</button>
+   ${open?`<div class="fm-id">${i.edu?`<div class="fm-row"><span>Pendidikan</span><b>${esc(i.edu)}</b></div>`:""}
+   ${i.job?`<div class="fm-jobs">${i.job.map(([t,n])=>`<div><span>${esc(t)}</span><b>${nf(n)}</b></div>`).join("")}</div>`:""}
+   ${i.pen?`<div class="fm-row col"><span>Penempatan</span><p>${esc(i.pen)}</p></div>`:'<div class="fm-row col"><span>Penempatan</span><p>Lihat lampiran pengumuman instansi di SSCASN.</p></div>'}
+   ${i.note?`<p class="fm-n">${esc(i.note)}</p>`:""}${i.ref?`<p class="fm-ref">Dasar: ${esc(i.ref)}</p>`:""}</div>`:""}</div>`}).join(""):'<div class="empty">Tidak ada instansi yang cocok.</div>';
+  $("#fmCnt").textContent=list.length+" instansi · "+nf(tot)+" formasi sudah dirinci di SSCASN"}
+function fmSyarat(){$("#fs-syarat").innerHTML=`<div class="fm-card"><b class="fm-h">Persyaratan umum pelamar</b><ol class="fm-ol">${FM.syarat.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="fm-ref">Dasar: Permen PANRB No. 6 Tahun 2024 Pasal 23</p></div>
+ <div class="fm-card"><b class="fm-h">Dokumen unggahan 2026 (lebih sederhana)</b>${FM.dok.map(([a,b])=>`<div class="fm-row col"><span>${esc(a)}</span><p>${esc(b)}</p></div>`).join("")}<p class="fm-ref">Dasar: siaran pers BKN, 25 November 2026</p></div>
+ <div class="fm-card"><b class="fm-h">Perlu diketahui</b><ul class="fm-ul">${FM.extra.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`}
+function fmJadwal(){const now=Date.now();
+ $("#fs-jadwal").innerHTML=`<div class="fm-card"><b class="fm-h">Tahapan seleksi CPNS 2026</b><ol class="fm-tl">${FM.jadwal.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ol><p class="fm-ref">Dasar: Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026 (24 Nov 2026). Jadwal dapat berubah, ikuti pengumuman resmi.</p></div>`}
+function renderFm(){if(!window.FM)return;fmStatus();if(fmDone)return;fmDone=true;
+  fmRingkas();
+  $("#fs-instansi").innerHTML='<div class="fm-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="fmQ" type="search" placeholder="Cari instansi, jabatan, atau penempatan" aria-label="Cari instansi"></div><p class="fm-cnt" id="fmCnt"></p><div id="fmList"></div>';
+  fmInst();fmSyarat();fmJadwal();
+  $("#fmSrc").innerHTML=`<b>Sumber resmi</b><ul>${FM.src.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul><p>Rangkuman per ${FM.updated}, bukan pengumuman resmi. Jumlah per instansi mengikuti daftar formasi SSCASN dan pengumuman masing-masing instansi. Selalu cek ulang di <a href="https://sscasn.bkn.go.id" target="_blank" rel="noopener">sscasn.bkn.go.id</a> sebelum mendaftar.</p>`;
+  $("#fmQ").addEventListener("input",e=>{fmQ=e.target.value;fmInst()})}
+function fmSeg(k){document.querySelectorAll("#tab-formasi .fm-seg button").forEach(b=>b.setAttribute("aria-selected",b.dataset.fs===k));
+  ["ringkas","instansi","syarat","jadwal"].forEach(x=>{$("#fs-"+x).hidden=x!==k})}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-fs],[data-fs-go],[data-fm-t]");if(!t)return;
+  if(t.dataset.fs){fmSeg(t.dataset.fs)}else if(t.dataset.fsGo){fmSeg(t.dataset.fsGo);window.scrollTo(0,0)}else if(t.dataset.fmT){fmOpen[t.dataset.fmT]=!fmOpen[t.dataset.fmT];fmInst()}});
+const TABS=["beranda","latihan","riwayat","formasi","info"];let tab="beranda";
 function setTab(n,noHash){if(!TABS.includes(n))n="beranda";tab=n;
   TABS.forEach(k=>{$("#tab-"+k).hidden=k!==n;const b=document.querySelector('#nav [data-tab="'+k+'"]');if(k===n)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-  if(!noHash){try{history.replaceState(null,"","#"+n)}catch(e){}}window.scrollTo(0,0)}
+  if(n==="formasi")renderFm();if(!noHash){try{history.replaceState(null,"","#"+n)}catch(e){}}window.scrollTo(0,0)}
 function renderGreet(){
   const h=new Date().getHours(),w=h>=4&&h<11?"pagi":h<15?"siang":h<18?"sore":"malam";
   const last=H[0];let sub;
